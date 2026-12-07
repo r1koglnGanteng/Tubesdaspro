@@ -3,9 +3,9 @@
 
 // 1. STRUCT (2 Struct terpisah agar mudah dibaca)
 struct Tarif {
-    float listrik; // Rp 1.500 / kWh
-    float air;     // Rp 4.500 / m3
-    float wifi;    // Rp 240.000 / bulan
+    float listrik; // Rp 1.500/kWh
+    float air;     // Rp 4.500/m3
+    float wifi;    // Rp 240.000/bulan
 };
 
 struct Tagihan {

@@ -1,3 +1,39 @@
+/*  
+    SIMANTARA - Sistem Manajemen Tagihan Rumah Tangga
+    Dibuat oleh: Kelompok 3
+    Anggota:
+    1. 261402138 - Sabam Andriko Jeremi Nainggolan
+    2. 261402065 - Christoper Boga Jr Bangun
+    3. 261402132 - M Alwi Rizky Thoha Sirait
+
+    Pembagian Tugas : 
+    1. Sabam Andriko Jeremi Nainggolan
+    Membuat sistem input, pengelolaan, dan pencarian data pelanggan
+       - Membuat fungsi bersihkanBuffer().
+       - Membuat fungsi bacaInt().
+       - Membuat fungsi bacaDoubleNonNegatif().
+       - Membuat fungsi bacaString().
+       - Membuat fungsi cariPelanggan().
+       - Membuat fungsi tambahPelanggan().
+
+    2. Christoper Boga Jr Bangun
+    Membuat sistem pembuatan tagihan dan perhitungan biaya layanan listrik, air, dan internet.
+       - Membuat struct Pelanggan. 
+       - Membuat struct Tagihan.
+       - Menentukan tarif listrik, air, dan internet.
+       - Membuat fungsi cariTagihan().
+       - Membuat fungsi buatTagihan().
+       - Membuat fungsi tampilkanTagihan().
+
+    3. M Alwi Rizky Thoha Sirait
+    Membuat sistem pembayaran, rekapitulasi, dan membuat flowchart program.
+       - Membuat fungsi tampilkanSemuaTagihan().
+       - Membuat fungsi cariDanTampilkanTagihan().
+       - Membuat fungsi tandaiLunas().
+       - Membuat fungsi totalTagihanRekursif().
+       - Membuat fungsi tampilkanRekap().
+       - Membuat fungsi main().
+*/
 
 #include <stdio.h>
 #include <string.h>
@@ -46,7 +82,7 @@ void bersihkanBuffer() {
 }
 
 
-// Fungsi membaca bilangan bulat
+// Fungsi untuk membaca bilangan bulat
 int bacaInt(const char pesan[]) {
     int nilai;
 
@@ -64,7 +100,7 @@ int bacaInt(const char pesan[]) {
 }
 
 
-// Fungsi membaca bilangan desimal nonnegatif
+// Fungsi untuk membaca bilangan desimal nonnegatif
 double bacaDoubleNonNegatif(const char pesan[]) {
     double nilai;
 
@@ -86,7 +122,7 @@ double bacaDoubleNonNegatif(const char pesan[]) {
 }
 
 
-// Fungsi membaca string
+// Fungsi untuk membaca string
 void bacaString(const char pesan[], char tujuan[], int ukuran) {
     printf("%s", pesan);
 
@@ -104,7 +140,7 @@ void bacaString(const char pesan[], char tujuan[], int ukuran) {
 }
 
 
-// Mencari pelanggan berdasarkan ID
+// Mencari pelanggan berdasarkan ID nya
 Pelanggan *cariPelanggan(
     Pelanggan daftar[], int jumlah, int id
 ) {
@@ -120,7 +156,7 @@ Pelanggan *cariPelanggan(
 }
 
 
-// Mencari tagihan berdasarkan ID
+// Mencari tagihan berdasarkan ID nya
 Tagihan *cariTagihan(
     Tagihan daftar[], int jumlah, int id
 ) {
@@ -145,13 +181,13 @@ void tambahPelanggan(
         return;
     }
 
-    // Static menyimpan nilai antar pemanggilan fungsi
+    // Menyimpan nilai antar pemanggilan fungsi
     static int jumlahPelangganDibuat = 0;
 
-    // Auto merupakan penyimpanan lokal otomatis
+    // Merupakan penyimpanan lokal otomatis
     auto int idBaru = *jumlah + 1;
 
-    // Pointer menunjuk data pelanggan berikutnya
+    // Pointer yang menunjuk data pelanggan berikutnya
     Pelanggan *p = &daftar[*jumlah];
 
     p->idPelanggan = idBaru;
@@ -196,7 +232,7 @@ void buatTagihan(
         return;
     }
 
-    // Pointer menunjuk tempat penyimpanan tagihan
+    // Pointer yang menunjuk tempat penyimpanan tagihan
     Tagihan *t = &tagihan[*jumlahTagihan];
 
     t->idPelanggan = id;
@@ -207,7 +243,7 @@ void buatTagihan(
         sizeof(t->periode)
     );
 
-    // Mencegah tagihan ganda pada periode yang sama
+    // Mencegah ada tagihan ganda pada periode yang sama
     for (i = 0; i < *jumlahTagihan; i++) {
         if (tagihan[i].idPelanggan == id &&
             strcmp(tagihan[i].periode, t->periode) == 0) {
@@ -356,11 +392,10 @@ void tandaiLunas(Tagihan tagihan[], int jumlahTagihan) {
 }
 
 
-// Fungsi rekursif menghitung seluruh tagihan
+// Fungsi rekursif untuk menghitung seluruh tagihan
 double totalTagihanRekursif(
     const Tagihan daftar[], int jumlah
 ) {
-    // Kondisi berhenti rekursi
     if (jumlah <= 0) {
         return 0;
     }
